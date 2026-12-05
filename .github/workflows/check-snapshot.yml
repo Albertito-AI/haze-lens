@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: snapshot-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   reproduce:
     runs-on: ubuntu-24.04
@@ -24,9 +28,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - name: Rebuild the saved capture and check the evidence ledger
-        run: |
-          node build.mjs
-          node check.mjs
+        run: npm run verify
       - name: Compare the rebuilt files with the published bundle
         run: |
           if [[ -n "$(git status --porcelain --untracked-files=all -- dist/)" ]]; then

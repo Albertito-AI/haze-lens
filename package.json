@@ -7,6 +7,8 @@
   "scripts": {
     "build": "node build.mjs",
     "check": "node check.mjs",
+    "test": "node check.mjs",
+    "verify": "npm run build && npm run check",
     "refresh": "node refresh.mjs && node build.mjs && node check.mjs"
   },
   "engines": {
