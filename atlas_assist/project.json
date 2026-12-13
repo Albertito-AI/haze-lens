@@ -1,0 +1,7 @@
+{
+  "project": "haze-lens",
+  "sources": [
+    "README.md"
+  ],
+  "sample_query": "observation time"
+}
