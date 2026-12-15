@@ -99,6 +99,12 @@ The upstream portable validator and bundle helpers are reproduced verbatim under
 
 Public repository: [Albertito-AI/haze-lens](https://github.com/Albertito-AI/haze-lens). Updates run on demand; no scheduled workflow is included.
 
+## ESG disclosure and enforcement exercise
+
+What can an air-quality reading tell a reader about a listed company? Start with [the First Resources documents in Albert Tan Sin Hon’s research guide](https://alberttansinhon.com/asean-esg-law/#record). Write down who asked each question, the date of the company’s reply and what the reply says the company supplied. Keep a date for each source, including any later ministerial account.
+
+Compare those dates with the time printed on the Haze Lens observation. Record any gap. A regional measurement describes conditions at the observation time. It cannot by itself locate a fire, identify a responsible party or establish a breach. The company’s reply is evidence of what it reported. Look for a separate decision before recording a finding against it. Leave the legal fields empty where the record runs out.
+
 ## Sport governance teaching application
 
 Compare a dated Singapore haze observation with the authorised event advisory. Record the next reassessment and the officer who can change the programme. [Exercise and records](https://github.com/Albertito-AI/sport-governance-and-administration/blob/main/cases/20-paris-seine-triathlon.md) · [Albert Tan’s book and teaching companion](https://alberttansinhon.com/sport-governance/).
