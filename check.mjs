@@ -68,6 +68,16 @@ assert.deepEqual(ledger.observations,data.observations);
 for(const field of ['institutional_events','legal_assessments','comparisons']) assert.equal(ledger[field].length,0);
 const provenance=await read('./dist/provenance.json');
 assert.equal(provenance.bundle_sha256,sha256(text));
+assert.deepEqual(provenance.upstream,await read('./UPSTREAM.json'),'Upstream review record differs');
+assert.equal(provenance.captured_at,snapshot.captured_at,'Capture time differs');
+assert.equal(provenance.retrieval_method,snapshot.retrieval_method,'Retrieval method differs');
+assert.deepEqual(provenance.sources,snapshot.sources.map(({kind,url,response})=>({
+ kind,url,json_sha256:sha256(response)
+})),'Source URLs or response digests differ');
+// refresh.mjs archives the same capture before advancing the current snapshot.
+const archiveName=snapshot.captured_at.replace(/[:.]/g,'-')+'.json';
+assert.match(archiveName,/^[0-9TZ+-]+\.json$/);
+assert.deepEqual(await read('./data/archive/'+archiveName),snapshot,'Saved capture and archive differ');
 console.log('PASS: source parsing, missing/invalid/stale data, mocked refresh success/HTTP failure, scene schema, geometry, action targets, measurement cards, hashes, semantic round-trip, tamper rejection and evidence ledger.');
 console.log('The offline checks use the saved capture and controlled HTTP responses.');
 
